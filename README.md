@@ -2,6 +2,8 @@
 
 A beginner-friendly machine learning project that predicts whether a telecom customer is likely to leave (churn) or stay.
 
+**[Try the live app](https://hadia-churn-prediction.streamlit.app)**
+
 The final model is a class-balanced Logistic Regression. On a held-out test set of 1,409 customers, it caught **293 of the 374 customers who left (78.3% recall)**. About half of the customers it flags actually leave (50.4% precision).
 
 ## Objective
@@ -29,7 +31,7 @@ The dataset describes a **fictional** telecom company. It is useful for learning
 
 ## Technologies
 
-Python, Google Colab, pandas, NumPy, Matplotlib, Seaborn, scikit-learn and Joblib.
+Python, Google Colab, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Joblib and Streamlit.
 
 ## Project files
 
@@ -38,6 +40,8 @@ Python, Google Colab, pandas, NumPy, Matplotlib, Seaborn, scikit-learn and Jobli
 | `customer_churn_prediction.ipynb` | Full notebook with code and outputs |
 | `telco_churn.csv` | Dataset |
 | `churn_model.joblib` | Trained pipeline (preprocessing and model) |
+| `app.py` | Streamlit web app |
+| `requirements.txt` | Libraries needed by the web app |
 | `*.png` | Charts created by the notebook |
 
 When you run the notebook, it creates its own `data`, `images` and `models` folders.
@@ -129,6 +133,17 @@ jupyter notebook customer_churn_prediction.ipynb
 
 Skip any cell that uses `google.colab`, as it only works in Colab.
 
+### Web app
+
+Use the [live app](https://hadia-churn-prediction.streamlit.app), or run it on your computer from the project folder:
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The app estimates total charges as tenure × monthly charges.
+
 ## Use the saved model
 
 Run this from the project folder, using scikit-learn 1.6.1:
@@ -172,4 +187,4 @@ This customer is a made-up example. Only load Joblib files from sources you trus
 - Choose the threshold using the real costs of a missed customer and a false alarm.
 - Calibrate the risk scores so they can be read as probabilities.
 - Try gradient boosting models.
-- Build a simple web app for predictions.
+- Let the web app score many customers from a CSV file.
