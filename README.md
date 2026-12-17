@@ -31,18 +31,16 @@ The dataset describes a **fictional** telecom company. It is useful for learning
 
 Python, Google Colab, pandas, NumPy, Matplotlib, Seaborn, scikit-learn and Joblib.
 
-## Project structure
+## Project files
 
-```
-customer-churn-prediction/
-├── customer_churn_prediction.ipynb   # Full notebook
-├── README.md
-├── data/
-│   └── telco_churn.csv               # Dataset
-├── images/                           # Saved charts
-└── models/
-    └── churn_model.joblib            # Trained pipeline
-```
+| File | What it is |
+|---|---|
+| `customer_churn_prediction.ipynb` | Full notebook with code and outputs |
+| `telco_churn.csv` | Dataset |
+| `churn_model.joblib` | Trained pipeline (preprocessing and model) |
+| `*.png` | Charts created by the notebook |
+
+When you run the notebook, it creates its own `data`, `images` and `models` folders.
 
 ## Workflow
 
@@ -72,9 +70,9 @@ Churn rates in the training data:
 
 Customers who left had a median tenure of 10 months, compared with 38 months for those who stayed. These are patterns, not proven causes.
 
-![Churn rate by contract and services](images/churn_by_services.png)
+![Churn rate by contract and services](churn_by_services.png)
 
-![Churn rate by contract and tenure](images/contract_tenure_heatmap.png)
+![Churn rate by contract and tenure](contract_tenure_heatmap.png)
 
 ## Model comparison
 
@@ -108,7 +106,7 @@ Random Forest had the highest F1-score by 0.005, which is smaller than the norma
 | Before improvement | 0.806 | 0.657 | 0.559 | 0.604 | 0.842 |
 | After improvement | 0.738 | 0.504 | 0.783 | 0.614 | 0.841 |
 
-![Confusion matrices before and after improvement](images/before_after_confusion.png)
+![Confusion matrices before and after improvement](before_after_confusion.png)
 
 The improved model caught 84 more customers who left (293 instead of 209), but false alarms rose from 109 to 288. F1-score rose only slightly and ROC-AUC stayed about the same. The change came from class balancing, as the best `C` value was the default.
 
@@ -139,7 +137,7 @@ Run this from the project folder, using scikit-learn 1.6.1:
 import joblib
 import pandas as pd
 
-package = joblib.load("models/churn_model.joblib")
+package = joblib.load("churn_model.joblib")
 
 customer = pd.DataFrame([{
     "gender": "Female", "SeniorCitizen": 0, "Partner": "No",
